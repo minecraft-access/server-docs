@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/gohugoio/hugo:v0.173.1
+      image: ghcr.io/gohugoio/hugo:v0.173.2@sha256:0529a63bdeefc210bf91fda7beb9db9a9a98bb385e3453b3e3936b6b33a992e1
       options: --user root
     steps:
       - uses: actions/checkout@v7.0.1
@@ -35,7 +35,7 @@ jobs:
         run: |
           git config --system --add safe.directory "$GITHUB_WORKSPACE"
           hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}"
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           name: github-pages
           path: ./public/
